@@ -3,6 +3,7 @@
 **Break into your own Supabase app before a stranger does.**
 
 [![Live app](https://img.shields.io/badge/Live_app-trespass--app.vercel.app-4fae7c?style=flat-square)](https://trespass-app.vercel.app)
+[![Demo video](https://img.shields.io/badge/Demo_video-YouTube-c4574f?style=flat-square)](https://youtu.be/q99xAnX4H14)
 [![CI](https://github.com/bagusardin25/trespass/actions/workflows/ci.yml/badge.svg)](https://github.com/bagusardin25/trespass/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8fb2dc?style=flat-square)](LICENSE)
 
@@ -25,6 +26,8 @@ You get a migration to run, a rollback that has been tested, and a table of who 
 </p>
 
 ## Try it in a minute
+
+**On video:** watch the [demo](https://youtu.be/q99xAnX4H14), under three minutes.
 
 **In the browser:** open the [live app](https://trespass-app.vercel.app), pick an example or paste the link of a public Supabase project on GitHub.
 
