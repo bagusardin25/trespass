@@ -39,6 +39,11 @@ test("a function that gives out credit is left to the server", async () => {
     CREATE POLICY "own" ON profiles FOR SELECT USING (auth.uid() = id);
     CREATE FUNCTION add_credits(p_user_id uuid, p_amount integer) RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$ BEGIN UPDATE profiles SET credits = credits + p_amount WHERE id = p_user_id; END $$;`);
   assert.deepEqual(proven(r), ["add_credits():function_promotion"]);
+  // The request names Alice, so the row next to it has to be hers.
+  const { sql, before } = r.findings[0].breakIn!;
+  assert.match(sql, /a11ce000/);
+  assert.match(String(before.row?.id), /^a11ce000/);
+  assert.equal(before.row?.credits, 1000);
   assert.match(r.migration, /REVOKE EXECUTE ON FUNCTION public\."?add_credits"?\(uuid, integer\) FROM PUBLIC, anon, authenticated;/);
   assert.match(r.migration, /GRANT EXECUTE ON FUNCTION public\."?add_credits"?\(uuid, integer\) TO service_role;/);
   assert.match(r.appChanges.join(), /Only your server can call add_credits\(\) now/);
