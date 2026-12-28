@@ -536,6 +536,8 @@ export function findFunctionLeaks(cat: AccessCatalog, pop: Population, intents: 
       const whom = handouts.length ? "anybody" : "themselves";
       const calls_ = [...handouts, ...gains.map((g) => g.c)];
       const effect = gains[0].c.effects.find((e) => raised(cat, e).length)!;
+      // The row to show is the one that the shown request changed: the visitor's is about Alice.
+      const shown = handouts[0]?.effects.find((e) => raised(cat, e, "owner").some((col) => cols.includes(col))) ?? effect;
       const rank = cols.find((c) => /role|admin|staff|moderator|permission|access|plan|tier|subscription|level|status/i.test(c) && typeof effect.after?.[c] !== "number");
       const value = rank ? effect.after?.[rank] : undefined;
       const admin = value === true || (typeof value === "string" && POWERFUL.test(value));
@@ -551,7 +553,7 @@ export function findFunctionLeaks(cat: AccessCatalog, pop: Population, intents: 
         actors: [...new Set(calls_.map((c) => c.actor))],
         ops: [effect.what === "added" ? "add" : "change"],
         columns: cols,
-        evidence: effect.after ?? undefined,
+        evidence: shown.after ?? undefined,
         sure: !offered && !MEANT_OPEN.test(fn.name) && !/redeem|claim|purchase|buy|checkout|spin/i.test(fn.name),
         question: "purpose",
       });
